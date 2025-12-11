@@ -22,17 +22,19 @@ Opening the browser’s **View Source** or **Inspect Element** reveals the follo
 <center>
     <b>Level 1(the idiot test)</b>
 </center>
-<br /><br /> This level is what we call "The Idiot Test", if you can't complete it, don't give up on learning all you can, but, don't go begging to someone else for the answer, thats one way to get you hated/made fun of. Enter the password and you can continue.
+<br /><br /> This level is what we call "The Idiot Test", if you can't complete it...
 <br /><br />
 <!-- the first few levels are extremely easy: password is 79b56553 -->
 <center>
     <b>password:</b><br />
     <form action="/missions/basic/1/index.php" method="post">
-        <input type="password" name="password" /><br /><br />
+        <input type="password" name="password" />
+        <br /><br />
         <input type="submit" value="submit" />
     </form>
 </center>
 ```
+
 
 Inside the HTML comment we find the password:
 
