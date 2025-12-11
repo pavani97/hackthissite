@@ -40,14 +40,14 @@ Password reminder successfully sent to <your email>
 
 (Note: If this email doesn’t match the one on your HackThisSite profile, you may not receive it.)
 
-### Retrieve the Password
+ Retrieve the Password
 
 If done correctly, check your inbox. You will receive a message addressed to “Sam” containing the mission password:
 
 Sam,
 Here is the password: '96ebb133'.
 
-### Solution
+ Solution
 96ebb133
 
 
