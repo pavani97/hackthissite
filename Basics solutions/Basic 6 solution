@@ -1,0 +1,111 @@
+Basic 6 
+Challenge Summary
+
+We’re given a password that has been processed by an unfamiliar encryption mechanism. The puzzle also supplies access to the same encryption system, allowing us to submit our own test strings and observe how they get transformed. With some persistence — and a bit of cryptographic intuition — we can reverse-engineer what the cipher is doing.
+
+Initial Exploration
+
+The obvious first step is to feed various inputs into the encryption box and inspect the results. Attempting to encrypt the entire alphabet fails, which suggests the system enforces a length limit. By shortening the input gradually, we discover that the largest acceptable string is:
+
+abcdefghijklmn
+
+
+This 14-character sequence transforms into:
+
+acegikmoqsuwy{
+
+
+Even this initial output hints at something mechanical: the first character remains unchanged, while every following character appears shifted forward in the ASCII table.
+
+Testing Repetition for Patterns
+
+Repeating characters tend to reveal structural behavior in ciphers. So we try encrypting:
+
+aaaaaaaaaaaaaa
+
+
+The result:
+
+abcdefghijklmn
+
+
+This is extremely telling. It implies that each position in the input receives a forward shift equal to its index, beginning at zero.
+
+A clearer breakdown:
+
+Letter	Position	Shift	Output
+a	0	+0	a
+a	1	+1	b
+a	2	+2	c
+a	3	+3	d
+a	4	+4	e
+a	5	+5	f
+a	6	+6	g
+a	7	+7	h
+a	8	+8	i
+a	9	+9	j
+a	10	+10	k
+a	11	+11	l
+a	12	+12	m
+a	13	+13	n
+
+So the encryption system is using a progressive ASCII rotation, not a uniform shift.
+
+Understanding the Character Wrapping
+
+The next piece of the puzzle is figuring out what happens when a rotation goes beyond lowercase letters.
+
+Looking back at the earlier uppercase example (abcdefghijklmn → acegikmoqsuwy{), the presence of { at the end is a clue. If the cipher wrapped only through the alphabet, the result would stay alphabetical. Instead, we’ve crossed into symbol territory.
+
+To verify this behavior, try encrypting:
+
+zzzz
+
+
+The output:
+
+z{|}
+
+
+This aligns with ASCII ordering:
+
+'z' + 0 → z
+
+'z' + 1 → {
+
+'z' + 2 → |
+
+'z' + 3 → }
+
+So the cipher rotates through the entire printable ASCII range, not just letters.
+
+This is exactly how our decryption must work as well — except in reverse.
+
+Decrypting the Given Password
+
+Now that the rules are clear, decrypting is simply a matter of subtracting the position index from each character.
+
+Encrypted password:
+
+29;i46?k
+
+
+Breakdown:
+
+Char	Position	Subtract	Result
+2	0	-0	2
+9	1	-1	8
+;	2	-2	9
+i	3	-3	f
+4	4	-4	0
+6	5	-5	1
+?	6	-6	9
+k	7	-7	d
+
+So the decrypted password becomes:
+
+289f019d
+
+Final Answer
+
+✔ Decrypted Password: 289f019d

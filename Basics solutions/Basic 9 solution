@@ -1,0 +1,87 @@
+Basic 9
+
+
+Challenge Summary
+
+Sam refuses to give up on his signature “hide-the-file-and-hope” security model.
+For this round, the password file is tucked away inside:
+
+/var/www/hackthissite.org/html/missions/basic/9/
+
+
+But something went wrong. In trying to lock down Level 8 so users couldn’t poke around other directories, the developer accidentally introduced another loophole. The entry point isn’t here in Level 9… it’s back in Level 8.
+
+Your mission: use the lingering vulnerability in Level 8 to uncover the name of the hidden Level 9 password file.
+
+Understanding the Setup
+
+Unlike previous levels, Level 9 doesn’t give you an input box. This is a big clue.
+It means the exploit must be performed somewhere else, and the only reasonable candidate is Level 8’s SSI injection hole.
+
+From the earlier challenge, Level 8 allowed injection through constructs such as:
+
+<!--#exec cmd="ls"-->
+
+
+Initially, this command only listed the contents of the tmp/ subfolder in Level 8.
+To climb out of that directory, we used:
+
+<!--#exec cmd="ls ../"-->
+
+
+Now, we’re going further. The goal is to escape Level 8’s directory and walk into Level 9’s folder.
+
+Expanding the Directory Traversal
+
+To reach Level 9 from Level 8’s vulnerable page, we need one of two approaches:
+
+Relative path traversal
+
+We know the structure looks something like:
+
+.../basic/8/tmp/
+
+
+So stepping up two directories and entering 9 gives us:
+
+<!--#exec cmd="ls ../../9"-->
+
+Or use the absolute directory path
+
+If you prefer being direct:
+
+<!--#exec cmd="ls /var/www/hackthissite.org/html/missions/basic/9/"-->
+
+
+Both commands are valid and end up giving the same treasure.
+
+Output Reveals the Password File
+
+The server responds with something along the lines of:
+
+Hi, index.php p91e283zc3.php! Your name contains 24 characters.
+
+
+There it is:
+The obscurely named password file for Level 9:
+
+p91e283zc3.php
+
+Retrieving the Password
+
+Visit the file in your browser:
+
+https://www.hackthissite.org/missions/basic/9/p91e283zc3.php
+
+
+The page displays the password:
+
+cb2471e5
+
+Final Notes
+
+Level 9 is solved entirely through Level 8’s SSI injection flaw.
+
+By traversing directories cleverly, you uncover the hidden password file.
+
+No input box in Level 9 means the real vulnerability existed before you got here.

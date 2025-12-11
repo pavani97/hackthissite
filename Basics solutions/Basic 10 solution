@@ -1,0 +1,58 @@
+Basic 10
+
+
+Challenge Overview
+
+Sam has abandoned the “hide a file somewhere strange” strategy and switched to a more subtle authentication method. The catch? He forgot that attackers can wield browser tools just as fluently as Kali utilities. His new system relies on client-side data, which means it’s wide open to a classic weakness: cookie manipulation.
+
+If you know how to poke around JavaScript-controlled values in your browser, this challenge unfolds quickly.
+
+What’s Going On Behind the Scenes
+
+When the page loads, there’s no visible hint of the password. Instead, your access is controlled through a cookie.
+Modern sites use cookies to identify logged-in users, track sessions, or store permissions. But if a site blindly trusts values stored client-side, tampering becomes trivial.
+
+This vulnerability is known as Cookie Poisoning.
+In short: if the server doesn’t validate the cookie, you can change it to whatever you want.
+
+Inspecting the Cookies
+
+Open your browser’s developer console:
+
+Firefox: Ctrl+Shift+I
+Navigate to the Storage panel
+
+Chrome/Edge: Ctrl+Shift+I
+Open the Application tab and look under Cookies
+
+Inside the cookie list for this challenge’s domain, one item stands out:
+
+level10_authorized = no
+
+
+This tiny word is the gatekeeper of the entire level.
+
+The Exploit: Flipping the Authorization Flag
+
+The value no simply indicates you’re not authorized.
+
+Click on the value, edit it, and change it to:
+
+yes
+
+
+Once the cookie reads:
+
+level10_authorized = yes
+
+
+the page will no longer reject your login attempt.
+
+Now type anything—literally any password—into the password box on Level 10’s page and submit.
+The server, trusting your freshly “authorized” cookie, lets you through without complaint.
+
+Why This Works
+
+Sam trusted the browser to store the authorization state.
+But anything stored client-side must be assumed editable, forgeable, and unreliable.
+A good authentication system keeps the source of truth on the server, not in a cookie that users can alter with two clicks.
